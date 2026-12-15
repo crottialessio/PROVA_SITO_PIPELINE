@@ -17,15 +17,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check placeholder text
+      - name: segnalibro TODO e lorem ipsum
         run: |
           if grep -rn -e "Lorem ipsum" -e "TODO" --include="*.html" .; then
-            echo "Segnaposto trovato!"
+            echo "trovate le parole BANNATE!"
             exit 1
           fi
 
+      - name: footer con data e ora
+        run: |
+          rm -rf site-build
+          mkdir -p site-build
+          cp -r $(ls -A | grep -v '^site-build$') site-build/
+          rm -rf site-build/.git site-build/.github
+
+          DATA=$(date +%d-%m-%Y)
+          COMMIT=${GITHUB_SHA:0:7}
+
+          sed -i "s/__DATA__/${DATA}/g; s/__COMMIT__/${COMMIT}/g" site-build/*.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site-build
 
       - uses: actions/deploy-pages@v4
