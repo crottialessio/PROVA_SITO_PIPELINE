@@ -22,11 +22,11 @@ jobs:
             exit 1
           fi
 
-      - name: Add date and commit to footer
+      - name: Inserisci data e commit nel footer
         run: |
-          sed -i "s/__DATA__/$(date +%d-%m-%Y)/g" index.html
-          sed -i "s/__COMMIT__/${GITHUB_SHA:0:7}/g" index.html
-          grep -n "Pubblicato" index.html
+          DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
+          COMMIT=${GITHUB_SHA::7}
+          sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
