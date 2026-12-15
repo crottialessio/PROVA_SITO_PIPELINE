@@ -1,22 +1,22 @@
-on :   #ESEGUI QUANDO PUSHO SU MASTER
-    push:
-    branches: [master] 
+name: Deploy to GitHub Pages
 
+on:
+  push:
+    branches: [main]
 
-    #COMMENTO
 permissions:
-contents: read #PIPELINE AUTORIZZATA A LEGGERE CONTENUTI
-pages: write  
-id-token: write
-#github crea macchina virtuale fa lavori e carica il sito
-jobs: 
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
   deploy:
-  runs-on: ubuntu-latest
-  environment:
-  neame: github-pages
-  steps:
-  -uses: actions/checkout@v4
-  -uses: action/upload-pages-artifacr@v3
-  with:
-  path: .
-  -uses: actions/deploy-pages@v4
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
