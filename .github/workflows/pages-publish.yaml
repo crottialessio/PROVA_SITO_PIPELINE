@@ -17,19 +17,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: segnalibro TODO e lorem ipsum
+      - name: Check placeholder text
         run: |
           if grep -rn -e "Lorem ipsum" -e "TODO" --include="*.html" .; then
-            echo "trovate le parole BANNATE!"
+            echo "Segnaposto trovato!"
             exit 1
           fi
 
-      - name: footer con data e ora
+      - name: Add date and commit to footer
         run: |
-          rm -rf site-build
           mkdir -p site-build
-          cp -r $(ls -A | grep -v '^site-build$') site-build/
-          rm -rf site-build/.git site-build/.github
+          rsync -a --exclude='.git' --exclude='.github' --exclude='site-build' ./ site-build/
 
           DATA=$(date +%d-%m-%Y)
           COMMIT=${GITHUB_SHA:0:7}
