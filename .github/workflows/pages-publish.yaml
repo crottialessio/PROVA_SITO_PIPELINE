@@ -30,11 +30,5 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
       - uses: actions/deploy-pages@v4
-```[cite: 1]
-
-### Due cose da tenere a mente quando aggiungi gli altri step
-* **Allineamento:** ogni nuovo `- name:` deve stare sulla stessa colonna di `- uses: actions/checkout@v4`, e il codice dentro `run:` deve avere almeno due spazi in più rispetto a `run:`[cite: 1].
-* **Ordine:** metti prima i controlli veloci (segnaposto, peso immagini, validazione HTML), poi quelli su link o accessibilità/qualità, e lascia `upload-pages-artifact` + `deploy-pages` sempre in fondo[cite: 1].
-
-Se vuoi, incolla pure quali controlli (facili o medi) hai deciso di inserire e te li sistemo già allineati dentro questo file.
