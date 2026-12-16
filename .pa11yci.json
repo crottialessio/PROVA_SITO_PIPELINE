@@ -5,5 +5,9 @@
       "args": ["--no-sandbox", "--disable-setuid-sandbox"]
     }
   },
-  "urls": ["http://localhost:8080/index.html"]
+  "urls": [
+    "http://localhost:8080/index.html",
+    "http://localhost:8080/PROVE.html",
+    "http://localhost:8080/sondaggi.html"
+  ]
 }

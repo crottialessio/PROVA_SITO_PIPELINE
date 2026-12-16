@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sondaggio e Guestbook - INTERNET NASCE LIBERO E MORIRA LIBERO - CIE-Social.it</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sondaggio e Guestbook - CIE-Social.it">
+    <meta property="og:description" content="Vota nel sondaggio e firma il guestbook.">
+    <meta property="og:url" content="https://crottialessio.github.io/NOME-REPO/sondaggi.html">
+    <meta property="og:image" content="https://crottialessio.github.io/NOME-REPO/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <link rel="stylesheet" href="landing.css">
+</head>
+
+<body>
+<div id="wrap">
+
+    <div id="top">
+        <a id="logo" href="index.html">CIE<span>Social</span><small>Broadcast your freedom <i class="beta">beta</i></small></a>
+        <div id="toplinks"><a href="index.html">Home</a> | <a href="PROVE.html">Prove e Rischi</a> | <a href="#firma">Guestbook</a></div>
+    </div>
+
+    <div id="tabs">
+        <a href="index.html">Home</a>
+        <a href="#sondaggio-box" class="on">Sondaggio</a>
+        <a href="PROVE.html">Prove e Rischi</a>
+    </div>
+
+    <div id="hero">
+        <span class="big">INTERNET NASCE LIBERO E MORIRA LIBERO</span>
+        <span class="sub">Dì la tua sull'obbligo di CIE e SPID per accedere ai social network.</span>
+    </div>
+manifesto
+    <div id="news">★ LA PAROLA AGLI UTENTI ★ Scopri cosa ne pensano i visitatori del sito e lascia la tua firma nel guestbook!</div>
+
+    <div id="cols">
+        <div id="main">
+
+            <div class="box" id="sondaggio-box">
+                <h2>Il sondaggio dei lettori</h2>
+                <div class="in">
+                    <p>In questa pagina raccogliamo l'opinione diretta di chi naviga ogni giorno in rete. Credi sia giusto
+                        chiedere la <b>Carta d'Identità Elettronica (CIE) o lo SPID</b> per iscriversi e commentare sui
+                        social network, oppure pensi che il web debba restare aperto e accessibile a tutti senza
+                        documenti? Guarda i risultati aggiornati e lascia il tuo messaggio qui sotto.</p>
+                    <div class="note"><b>Partecipa al dibattito:</b> ogni opinione aiuta a capire come la pensano gli
+                        utenti del portale. Per rileggere tutte le nostre ragioni, visita la pagina del
+                        
+                        <a href="PROVE.html">Prove e Rischi</a> sui casi Discord, EFF e Regno Unito/Australia.</div>
+                </div>
+            </div>
+
+            <div class="box" id="firma">
+                <h2>Firma il manifesto</h2>
+                <div class="in">
+                    <div id="risultati" style="display:none"></div>
+                    <p id="sondaggio-live" class="note">Caricamento sondaggio...</p>
+                    <div class="warn">Il tuo messaggio verrà aggiunto al guestbook (il libro degli ospiti) del sito. Come
+                        nelle altre pagine, resta visibile solo finché la pagina è aperta.</div>
+                    <div id="commenti"></div>
+                    Nome o soprannome: <input type="text" id="nome">
+                    Città: <input type="text" id="citta">
+                    <input type="hidden" id="pos" value="con">
+                    Messaggio: <textarea id="msg" rows="3"></textarea>
+                    <button onclick="scrivi()">Firma!</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="side">
+            <div class="box">
+                <h3>Nel sito</h3>
+                <div class="in sidelist">
+                    <a href="index.html">► Home</a>
+                    <a href="PROVE.html">► Prove e Rischi</a>
+                    <a href="#firma">► Sondaggio &amp; Firma</a>
+                </div>
+            </div>
+            <div class="box">
+                <h3>In questa pagina</h3>
+                <div class="in sidelist">
+                    <a href="#sondaggio-box">► Introduzione</a>
+                    <a href="#firma">► Risultati e Guestbook</a>
+                </div>
+            </div>
+            <div class="box">
+                <h3>Distintivi</h3>
+                <div class="in badges">
+                    <span class="badge r">NO CIE/SPID OBBLIGATORI</span>
+                    <span class="badge y">NOMI DI FANTASIA LIBERI</span>
+                    <span class="badge b">INTERNET COM'ERA</span>
+                    <span class="badge g">100% LIBERO</span>
+                </div>
+            </div>
+            <div class="box">
+                <h3>Visite</h3>
+                <div class="in" style="text-align:center">Sei il visitatore n° <span class="hit">004831</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="foot">
+        <a href="index.html">Home</a> | <a href="PROVE.html">Prove e Rischi</a> | <a href="#sondaggio-box">Torna su ▲</a><br>
+        © 2006 CIE-Social.it - Sito amatoriale<br>
+        Aggiornato il __DATA__ (commit __COMMIT__)
+    </div>
+
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>
+    // Sondaggio in sola lettura, dai dati di data.js
+    (function () {
+        var t = DATI.voti[0] + DATI.voti[1] + DATI.voti[2];
+        var c = Math.round(DATI.voti[1] * 100 / t);
+        document.getElementById("sondaggio-live").innerHTML =
+            "Sondaggio del sito: <b>" + c + "% contrari</b> (" + DATI.voti[1] + " su " + t +
+            " voti). <a href=\"index.html\">Vota anche tu!</a>";
+    })();
+</script>
+</body>
+
+</html>

@@ -46,8 +46,8 @@ jobs:
         run: |
           DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
           COMMIT=${GITHUB_SHA::7}
-          sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
-          grep -n "Aggiornato il" index.html
+          sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" *.html
+          grep -n "Aggiornato il" *.html
 
       - name: Controllo accessibilità (screen reader)
         run: |
