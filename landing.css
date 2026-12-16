@@ -40,7 +40,7 @@ table.cf tr:nth-child(even) td{background:#F7FAFF}
 .btn.giallo{background:linear-gradient(#FFF08A,#F2C800);border-color:#C9A100}
 .cta{margin:10px 0}
 .tags a{display:inline-block;margin:2px;padding:2px 8px;background:#EAF1FC;border:1px solid #9BB8E8;border-radius:10px;font-size:11px;text-decoration:none}
-.stars{color:#F2A900;font-size:16px;letter-spacing:2px}
+.stars{color:#000000;font-size:16px;letter-spacing:2px}
 .barra{height:14px;border:1px solid #9BB8E8;border-radius:7px;background:#fff;overflow:hidden}
 .barra div{height:100%}
 .commento{border:1px solid #CBDDF6;border-radius:6px;margin-bottom:6px;background:#fff;overflow:hidden;padding:6px}
@@ -51,7 +51,7 @@ input[type=text],textarea,select{width:100%;margin:2px 0 6px;padding:5px;border:
 .sidelist a:last-child{border:0}
 .badges{text-align:center}
 .badge{display:inline-block;margin:3px;padding:3px 8px;border-radius:4px;font:bold 10px Arial;color:#fff;background:#666;text-decoration:none}
-.badge.r{background:#CC0000}.badge.b{background:#1F4DB0}.badge.g{background:#2E8B2E}.badge.y{background:#F2C800;color:#333}
+.badge.r{background:#CC0000}.badge.b{background:#1F4DB0}.badge.g{background:#000000}.badge.y{background:#F2C800;color:#333}
 .hit{background:#F0F6FF;border:1px solid #9BB8E8;border-radius:4px;padding:2px 8px;font:bold 13px Arial;color:#003399}
 #foot{border-top:1px solid #9BB8E8;margin-top:10px;padding:14px 0 24px;text-align:center;color:#666;font-size:11px;line-height:1.8}
 .beta{background:#FFE86B;border:1px solid #C9A100;border-radius:3px;font:bold 9px Arial;padding:1px 4px;vertical-align:top;color:#333;text-transform:uppercase}
