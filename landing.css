@@ -1,6 +1,6 @@
 /* Versione "Web 2.0" (2005-2010) - indipendente da style.css */
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#333;font:13px Arial,Helvetica,sans-serif}
+body{margin:0;background:#fff;color:#fffdfd;font:13px Arial,Helvetica,sans-serif}
 a{color:#0033CC}
 #wrap{max-width:960px;margin:0 auto;padding:0 10px}
 #top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0}
