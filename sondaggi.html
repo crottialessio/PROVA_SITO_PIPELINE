@@ -24,16 +24,16 @@
     </div>
 
     <div id="tabs">
-        <a href="index.html">Home</a>
-        <a href="#sondaggio-box" class="on">Sondaggio</a>
+        <a href="index.html">Il Manifesto</a>
         <a href="PROVE.html">Prove e Rischi</a>
+        <a href="#sondaggio-box" class="on">Sondaggio</a>
     </div>
 
     <div id="hero">
         <span class="big">INTERNET NASCE LIBERO E MORIRA LIBERO</span>
         <span class="sub">Dì la tua sull'obbligo di CIE e SPID per accedere ai social network.</span>
     </div>
-manifesto
+
     <div id="news">★ LA PAROLA AGLI UTENTI ★ Scopri cosa ne pensano i visitatori del sito e lascia la tua firma nel guestbook!</div>
 
     <div id="cols">
@@ -47,8 +47,7 @@ manifesto
                         social network, oppure pensi che il web debba restare aperto e accessibile a tutti senza
                         documenti? Guarda i risultati aggiornati e lascia il tuo messaggio qui sotto.</p>
                     <div class="note"><b>Partecipa al dibattito:</b> ogni opinione aiuta a capire come la pensano gli
-                        utenti del portale. Per rileggere tutte le nostre ragioni, visita la pagina del
-                        
+                        utenti del portale. Per rileggere il <a href="index.html">Manifesto</a> oppure consulta la pagina
                         <a href="PROVE.html">Prove e Rischi</a> sui casi Discord, EFF e Regno Unito/Australia.</div>
                 </div>
             </div>
@@ -61,11 +60,14 @@ manifesto
                     <div class="warn">Il tuo messaggio verrà aggiunto al guestbook (il libro degli ospiti) del sito. Come
                         nelle altre pagine, resta visibile solo finché la pagina è aperta.</div>
                     <div id="commenti"></div>
-                    Nome o soprannome: <input type="text" id="nome">
-                    Città: <input type="text" id="citta">
+                    <label for="nome">Nome o soprannome:</label>
+                    <input type="text" id="nome">
+                    <label for="citta">Città:</label>
+                    <input type="text" id="citta">
                     <input type="hidden" id="pos" value="con">
-                    Messaggio: <textarea id="msg" rows="3"></textarea>
-                    <button onclick="scrivi()">Firma!</button>
+                    <label for="msg">Messaggio:</label>
+                    <textarea id="msg" rows="3"></textarea>
+                    <button type="button" onclick="scrivi()">Firma!</button>
                 </div>
             </div>
 
@@ -75,7 +77,7 @@ manifesto
             <div class="box">
                 <h3>Nel sito</h3>
                 <div class="in sidelist">
-                    <a href="index.html">► Home</a>
+                    <a href="index.html">► Il Manifesto</a>
                     <a href="PROVE.html">► Prove e Rischi</a>
                     <a href="#firma">► Sondaggio &amp; Firma</a>
                 </div>
