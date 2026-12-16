@@ -22,6 +22,21 @@ jobs:
             exit 1
           fi
 
+      - name: Genera immagine anteprima Social (og-image.png)
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          DATA=$(TZ='Europe/Rome' date +%d/%m/%Y)
+          cat <<EOF > /tmp/card.svg
+<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+<rect width="1200" height="630" fill="#0f172a"/>
+<rect x="60" y="60" width="1080" height="510" rx="24" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+<text x="110" y="230" font-family="sans-serif" font-size="54" font-weight="bold" fill="#f8fafc">Identità Digitale: SPID e CIE</text>
+<text x="110" y="310" font-family="sans-serif" font-size="34" fill="#38bdf8">Pro, contro e uso consapevole sui social</text>
+<text x="110" y="490" font-family="sans-serif" font-size="26" fill="#94a3b8">Aggiornato il $DATA · Progetto Educazione Civica e TPSIT</text>
+</svg>
+EOF
+          rsvg-convert /tmp/card.svg -o og-image.png
+
       - name: Inserisci data e commit nel footer
         run: |
           DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
