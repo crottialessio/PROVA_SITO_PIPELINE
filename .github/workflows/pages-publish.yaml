@@ -25,10 +25,8 @@ jobs:
       - name: link con immagine su programmi di messaggisticca
         run: |
           sudo apt-get update && sudo apt-get install -y librsvg2-bin
-          DATA_OG=$(TZ='Europe/Rome' date +%d/%m/%Y)
           python3 -c '
           import os
-          data_og = os.environ["DATA_OG"]
           svg = f"""<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
             <rect width="1200" height="630" fill="#0f172a"/>
             <rect x="60" y="60" width="1080" height="510" rx="24" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
