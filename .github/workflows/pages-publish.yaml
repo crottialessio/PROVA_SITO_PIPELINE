@@ -25,24 +25,31 @@ jobs:
       - name: Genera immagine anteprima Social (og-image.png)
         run: |
           sudo apt-get update && sudo apt-get install -y librsvg2-bin
-          DATA=$(TZ='Europe/Rome' date +%d/%m/%Y)
-          cat <<'EOF' > /tmp/card.svg
-<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#0f172a"/>
-  <rect x="60" y="60" width="1080" height="510" rx="24" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
-  <text x="110" y="230" font-family="sans-serif" font-size="54" font-weight="bold" fill="#f8fafc">Identita Digitale: SPID e CIE</text>
-  <text x="110" y="310" font-family="sans-serif" font-size="34" fill="#38bdf8">Pro, contro e uso consapevole sui social</text>
-  <text x="110" y="490" font-family="sans-serif" font-size="26" fill="#94a3b8">Aggiornato il __DATA_OG__ - Progetto Educazione Civica e TPSIT</text>
-</svg>
-EOF
-          sed -i "s/__DATA_OG__/$DATA/g" /tmp/card.svg
+          DATA_OG=$(TZ='Europe/Rome' date +%d/%m/%Y)
+          python3 -c '
+          import os
+          data_og = os.environ["DATA_OG"]
+          svg = f"""<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1200" height="630" fill="#0f172a"/>
+            <rect x="60" y="60" width="1080" height="510" rx="24" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+            <text x="110" y="230" font-family="sans-serif" font-size="54" font-weight="bold" fill="#f8fafc">Identit&#224; Digitale: SPID e CIE</text>
+            <text x="110" y="310" font-family="sans-serif" font-size="34" fill="#38bdf8">Pro, contro e uso consapevole sui social</text>
+            <text x="110" y="490" font-family="sans-serif" font-size="26" fill="#94a3b8">Aggiornato il {data_og} &#183; Progetto Educazione Civica e TPSIT</text>
+          </svg>"""
+          with open("/tmp/card.svg", "w", encoding="utf-8") as f:
+              f.write(svg)
+          '
           rsvg-convert /tmp/card.svg -o og-image.png
+          ls -lh og-image.png
+        env:
+          DATA_OG: ${{ steps.placeholder.outputs.none }}
 
       - name: Inserisci data e commit nel footer
         run: |
           DATA=$(TZ='Europe/Rome' date +%d-%m-%Y)
           COMMIT=${GITHUB_SHA::7}
           sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
+          grep -n "Aggiornato il" index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -53,5 +60,8 @@ EOF
     runs-on: ubuntu-latest
     environment:
       name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
