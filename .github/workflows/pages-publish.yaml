@@ -49,6 +49,12 @@ jobs:
           sed -i "s/__DATA__/$DATA/g; s/__COMMIT__/$COMMIT/g" index.html
           grep -n "Aggiornato il" index.html
 
+      - name: Controllo accessibilità (screen reader)
+        run: |
+          python3 -m http.server 8080 &
+          sleep 2
+          npx --yes pa11y-ci --sitemap http://localhost:8080/sitemap.xml || npx --yes pa11y-ci http://localhost:8080/index.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
