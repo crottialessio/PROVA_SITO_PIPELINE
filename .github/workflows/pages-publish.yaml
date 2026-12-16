@@ -55,6 +55,13 @@ jobs:
           sleep 2
           npx --yes pa11y-ci
 
+          
+      - name: Controllo link rotti
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude 'crottialessio.github.io' './**/*.html'
+          fail: true
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
