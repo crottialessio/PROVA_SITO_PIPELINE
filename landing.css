@@ -1,6 +1,6 @@
 /* Versione "Web 2.0" (2005-2010) - indipendente da style.css */
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#fffdfd;font:13px Arial,Helvetica,sans-serif}
+body{margin:0;background:#fff;color:#333;font:13px Arial,Helvetica,sans-serif}
 a{color:#0033CC}
 #wrap{max-width:960px;margin:0 auto;padding:0 10px}
 #top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0}
@@ -14,7 +14,7 @@ a{color:#0033CC}
 #tabs a:hover,#tabs a.on{background:#fff;border:1px solid #9BB8E8;padding:4px 11px}
 #hero{margin:12px 0;padding:22px 14px;text-align:center;border:1px solid #1A3E8C;border-radius:10px;color:#fff;
  background:linear-gradient(#3F6FD1 0%,#1F4DB0 50%,#173E96 50%,#2457C2 100%);box-shadow:0 2px 6px rgba(0,0,0,.35)}
-#hero .big{display:block;font:bold 32px Arial,sans-serif;letter-spacing:1px;text-shadow:0 2px 2px rgba(0,0,0,.5)}
+#hero .big{display:block;font:bold 32px Arial,sans-serifS;letter-spacing:1px;text-shadow:0 2px 2px rgba(0,0,0,.5)}
 #hero .sub{display:block;margin-top:8px;font-size:13px;color:#DDE8FF}
 #news{background:#FFFFCC;border:1px solid #E6D96B;border-radius:6px;padding:6px 10px;margin-bottom:12px;color:#B00;font-weight:bold}
 #cols{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
